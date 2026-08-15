@@ -49,7 +49,8 @@ function parseCombos($) {
     const offset = /^\d+$/.test(cells[0]) ? 1 : 0
     const name = cells[offset]
     const cleanName = withoutSize(name)
-    return { id: id(cleanName), name: cleanName, buildings: cells.slice(offset + 1, offset + 4).map(withoutSize), bonuses: cells[offset + 4], idealFloors: floors(cells[offset + 5]) }
+    const buildings = cells.slice(offset + 1, offset + 4).map(withoutSize)
+    return { id: id(`${cleanName}-${buildings.join('-')}`), name: cleanName, buildings, bonuses: cells[offset + 4], idealFloors: floors(cells[offset + 5]) }
   }).filter((item) => item.name && item.buildings.length === 3)
 }
 

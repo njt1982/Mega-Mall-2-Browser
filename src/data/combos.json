@@ -1,6 +1,6 @@
 [
   {
-    "id": "kids-floor",
+    "id": "kids-floor-capsule-machines-retro-candy-shop-vending-machine",
     "name": "Kids Floor",
     "buildings": [
       "Capsule Machines",
@@ -14,7 +14,7 @@
     ]
   },
   {
-    "id": "shopping-floor",
+    "id": "shopping-floor-butcher-produce-counter-seafood-counter",
     "name": "Shopping Floor",
     "buildings": [
       "Butcher",
@@ -29,7 +29,7 @@
     ]
   },
   {
-    "id": "popular-floor",
+    "id": "popular-floor-noodle-shop-rest-area-bookstore",
     "name": "Popular Floor",
     "buildings": [
       "Noodle Shop",
@@ -40,7 +40,7 @@
     "idealFloors": []
   },
   {
-    "id": "essentials-floor",
+    "id": "essentials-floor-florist-retro-candy-shop-bakery",
     "name": "Essentials Floor",
     "buildings": [
       "Florist",
@@ -53,7 +53,7 @@
     ]
   },
   {
-    "id": "adorable-floor",
+    "id": "adorable-floor-florist-cake-shop-clothing-store",
     "name": "Adorable Floor",
     "buildings": [
       "Florist",
@@ -66,7 +66,7 @@
     ]
   },
   {
-    "id": "amazing-floor",
+    "id": "amazing-floor-burger-bar-noodle-shop-restaurant",
     "name": "Amazing Floor",
     "buildings": [
       "Burger Bar",
@@ -82,7 +82,7 @@
     ]
   },
   {
-    "id": "snacks-floor",
+    "id": "snacks-floor-bakery-decorative-plants-cafe",
     "name": "Snacks Floor",
     "buildings": [
       "Bakery",
@@ -93,7 +93,7 @@
     "idealFloors": []
   },
   {
-    "id": "hype-floor",
+    "id": "hype-floor-capsule-machines-toy-shop-game-store",
     "name": "Hype Floor",
     "buildings": [
       "Capsule Machines",
@@ -107,7 +107,7 @@
     ]
   },
   {
-    "id": "comfort-floor",
+    "id": "comfort-floor-24-7-mart-dollar-store-drugstore",
     "name": "Comfort Floor",
     "buildings": [
       "24-7 Mart",
@@ -120,7 +120,7 @@
     ]
   },
   {
-    "id": "electronics-floor",
+    "id": "electronics-floor-pc-shop-electronics-store-smartphone-store",
     "name": "Electronics Floor",
     "buildings": [
       "PC Shop",
@@ -139,7 +139,7 @@
     ]
   },
   {
-    "id": "laid-back-floor",
+    "id": "laid-back-floor-payphone-vending-machine-rest-area",
     "name": "Laid Back Floor",
     "buildings": [
       "Payphone",
@@ -152,7 +152,7 @@
     ]
   },
   {
-    "id": "grocery-floor",
+    "id": "grocery-floor-gourmet-deli-cake-shop-produce-counter",
     "name": "Grocery Floor",
     "buildings": [
       "Gourmet Deli",
@@ -167,7 +167,7 @@
     ]
   },
   {
-    "id": "classy-floor",
+    "id": "classy-floor-shoe-store-clock-kiosk-optometrists",
     "name": "Classy Floor",
     "buildings": [
       "Shoe Store",
@@ -180,7 +180,7 @@
     ]
   },
   {
-    "id": "lifestyle-floor",
+    "id": "lifestyle-floor-produce-counter-service-counter-payphone",
     "name": "Lifestyle Floor",
     "buildings": [
       "Produce Counter",
@@ -191,7 +191,7 @@
     "idealFloors": []
   },
   {
-    "id": "lucky-floor",
+    "id": "lucky-floor-prize-draw-ticket-fortune-teller-raffle-shop",
     "name": "Lucky Floor",
     "buildings": [
       "Prize Draw Ticket",
@@ -204,7 +204,7 @@
     ]
   },
   {
-    "id": "relaxation-floor",
+    "id": "relaxation-floor-rest-area-aromatherapy-outlet-vending-machine",
     "name": "Relaxation Floor",
     "buildings": [
       "Rest Area",
@@ -215,7 +215,7 @@
     "idealFloors": []
   },
   {
-    "id": "music-floor",
+    "id": "music-floor-music-store-stereo-shop-music-shop",
     "name": "Music Floor",
     "buildings": [
       "Music Store",
@@ -226,7 +226,7 @@
     "idealFloors": []
   },
   {
-    "id": "study-floor",
+    "id": "study-floor-bookstore-service-counter-atm",
     "name": "Study Floor",
     "buildings": [
       "Bookstore",
@@ -237,7 +237,7 @@
     "idealFloors": []
   },
   {
-    "id": "amusement-floor",
+    "id": "amusement-floor-indoor-court-karaoke-tapas-bar",
     "name": "Amusement Floor",
     "buildings": [
       "Indoor Court",
@@ -250,7 +250,7 @@
     ]
   },
   {
-    "id": "entertainment-floor",
+    "id": "entertainment-floor-balloon-column-game-arcade-coin-lockers",
     "name": "Entertainment Floor",
     "buildings": [
       "Balloon Column",
@@ -264,7 +264,7 @@
     ]
   },
   {
-    "id": "theater-floor",
+    "id": "theater-floor-stereo-shop-popcorn-machine-movie-theater",
     "name": "Theater Floor",
     "buildings": [
       "Stereo Shop",
@@ -280,7 +280,7 @@
     ]
   },
   {
-    "id": "fashion-floor",
+    "id": "fashion-floor-shoe-store-clothing-store-luxury-boutique",
     "name": "Fashion Floor",
     "buildings": [
       "Shoe Store",
@@ -294,7 +294,7 @@
     ]
   },
   {
-    "id": "fun-games-floor",
+    "id": "fun-games-floor-game-arcade-go-kart-course-indoor-ski-slope",
     "name": "Fun & Games Floor",
     "buildings": [
       "Game Arcade",
@@ -305,7 +305,7 @@
     "idealFloors": []
   },
   {
-    "id": "refined-floor",
+    "id": "refined-floor-sushi-restaurant-camera-store-sauna",
     "name": "Refined Floor",
     "buildings": [
       "Sushi Restaurant",
@@ -318,7 +318,7 @@
     ]
   },
   {
-    "id": "jewelry-floor",
+    "id": "jewelry-floor-gift-shop-furniture-shop-jewelry-shop",
     "name": "Jewelry Floor",
     "buildings": [
       "Gift Shop",
@@ -333,7 +333,7 @@
     ]
   },
   {
-    "id": "model-floor",
+    "id": "model-floor-hair-salon-nail-salon-cosmetics-counter",
     "name": "Model Floor",
     "buildings": [
       "Hair Salon",
@@ -344,7 +344,7 @@
     "idealFloors": []
   },
   {
-    "id": "celebrity-floor",
+    "id": "celebrity-floor-jewelry-shop-luxury-boutique-chandelier",
     "name": "Celebrity Floor",
     "buildings": [
       "Jewelry Shop",
@@ -357,7 +357,7 @@
     ]
   },
   {
-    "id": "luxury-floor",
+    "id": "luxury-floor-gourmet-restaurant-mall-hotel-planetarium",
     "name": "Luxury Floor",
     "buildings": [
       "Gourmet Restaurant",
@@ -368,7 +368,7 @@
     "idealFloors": []
   },
   {
-    "id": "scenery-floor",
+    "id": "scenery-floor-bar-restaurant-obsrvtn-dck",
     "name": "Scenery Floor",
     "buildings": [
       "Bar",
@@ -379,7 +379,7 @@
     "idealFloors": []
   },
   {
-    "id": "drinks-floor",
+    "id": "drinks-floor-vending-machine-cafe-bar",
     "name": "Drinks Floor",
     "buildings": [
       "Vending Machine",
@@ -390,7 +390,7 @@
     "idealFloors": []
   },
   {
-    "id": "food-floor",
+    "id": "food-floor-retro-candy-shop-octopus-fritter-stall-produce-counter",
     "name": "Food Floor",
     "buildings": [
       "Retro Candy Shop",
@@ -401,7 +401,7 @@
     "idealFloors": []
   },
   {
-    "id": "academic-floor",
+    "id": "academic-floor-community-classes-fossil-exhibit-aquarium",
     "name": "Academic Floor",
     "buildings": [
       "Community Classes",
@@ -416,7 +416,7 @@
     ]
   },
   {
-    "id": "dating-floor",
+    "id": "dating-floor-rest-area-outdoor-pool-monument",
     "name": "Dating Floor",
     "buildings": [
       "Rest Area",
@@ -427,7 +427,7 @@
     "idealFloors": []
   },
   {
-    "id": "scenic-floor",
+    "id": "scenic-floor-obsrvtn-dck-indoor-waterfall-art",
     "name": "Scenic Floor",
     "buildings": [
       "Obsrvtn Dck",
@@ -441,7 +441,7 @@
     ]
   },
   {
-    "id": "festival-floor",
+    "id": "festival-floor-octopus-fritter-stall-cotton-candy-machine-goldfish-scooper",
     "name": "Festival Floor",
     "buildings": [
       "Octopus Fritter Stall",
@@ -452,7 +452,7 @@
     "idealFloors": []
   },
   {
-    "id": "shopping-floor",
+    "id": "shopping-floor-clothing-store-show-window-hat-shop",
     "name": "Shopping Floor",
     "buildings": [
       "Clothing Store",
@@ -468,7 +468,7 @@
     ]
   },
   {
-    "id": "animal-floor",
+    "id": "animal-floor-pet-shop-goldfish-scooper-mall-farm",
     "name": "Animal Floor",
     "buildings": [
       "Pet Shop",
@@ -479,7 +479,7 @@
     "idealFloors": []
   },
   {
-    "id": "party-floor",
+    "id": "party-floor-concert-hall-disco-ball-karaoke",
     "name": "Party Floor",
     "buildings": [
       "Concert Hall",
@@ -490,7 +490,7 @@
     "idealFloors": []
   },
   {
-    "id": "sports-floor",
+    "id": "sports-floor-sporting-goods-store-baseball-emporium-indoor-court",
     "name": "Sports Floor",
     "buildings": [
       "Sporting Goods Store",
@@ -501,7 +501,7 @@
     "idealFloors": []
   },
   {
-    "id": "medical-floor",
+    "id": "medical-floor-rest-area-clinic-drugstore",
     "name": "Medical Floor",
     "buildings": [
       "Rest Area",
@@ -512,7 +512,7 @@
     "idealFloors": []
   },
   {
-    "id": "crafts-trades-floor",
+    "id": "crafts-trades-floor-seven-eel-even-sushi-restaurant-japanese-food",
     "name": "Crafts & Trades Floor",
     "buildings": [
       "Seven Eel-even",
@@ -526,7 +526,7 @@
     ]
   },
   {
-    "id": "buffet-floor",
+    "id": "buffet-floor-burger-bar-kebab-house-steak-house",
     "name": "Buffet Floor",
     "buildings": [
       "Burger Bar",
@@ -541,7 +541,7 @@
     ]
   },
   {
-    "id": "cutesy-floor",
+    "id": "cutesy-floor-cutie-corner-aromatherapy-outlet-block-shop",
     "name": "Cutesy Floor",
     "buildings": [
       "Cutie Corner",

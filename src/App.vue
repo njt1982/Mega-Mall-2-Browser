@@ -65,6 +65,8 @@ const comboFilter = ref<'all' | 'ready' | 'close'>('all')
 const unlockFilter = ref<'all' | 'unlocked' | 'locked'>('all')
 const plannerUnlockedOnly = ref(false)
 const installPrompt = ref<InstallPromptEvent | null>(null)
+const searchInput = ref<HTMLInputElement | null>(null)
+const shareStatus = ref('')
 const defaultPlan: FloorPlan = { id: crypto.randomUUID(), name: 'My first floor', floor: '1F', structureIds: [] }
 const floorPlans = ref<FloorPlan[]>(JSON.parse(localStorage.getItem('mall-manual-plans') ?? 'null') ?? [defaultPlan])
 const activePlanId = ref(localStorage.getItem('mall-manual-active-plan') ?? floorPlans.value[0].id)
@@ -185,6 +187,33 @@ function deletePlan() {
   activePlanId.value = floorPlans.value[0].id
 }
 
+function encodePlan(plan: FloorPlan) {
+  const bytes = new TextEncoder().encode(JSON.stringify({ n: plan.name, f: plan.floor, s: plan.structureIds }))
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+}
+
+function decodePlan(value: string): FloorPlan | null {
+  try {
+    const base64 = value.replace(/-/g, '+').replace(/_/g, '/')
+    const bytes = Uint8Array.from(atob(base64), (character) => character.charCodeAt(0))
+    const data = JSON.parse(new TextDecoder().decode(bytes))
+    const structureIds = Array.isArray(data.s) ? data.s.filter((structureId: unknown) => typeof structureId === 'string' && structures.some((item) => item.id === structureId)) : []
+    if (typeof data.n !== 'string' || typeof data.f !== 'string' || !floorOptions.includes(data.f)) return null
+    return { id: crypto.randomUUID(), name: `${data.n} (shared)`, floor: data.f, structureIds }
+  } catch { return null }
+}
+
+async function sharePlan() {
+  const url = new URL(window.location.href)
+  url.search = new URLSearchParams({ plan: encodePlan(activePlan.value) }).toString()
+  const shareData = { title: activePlan.value.name, text: `${activePlan.value.floor} plan from Mall Manual`, url: url.toString() }
+  const nativeShare = (navigator as unknown as { share?: Navigator['share'] }).share
+  if (nativeShare) await nativeShare.call(navigator, shareData)
+  else await navigator.clipboard.writeText(url.toString())
+  shareStatus.value = nativeShare ? 'Shared' : 'Link copied'
+  window.setTimeout(() => { shareStatus.value = '' }, 2200)
+}
+
 async function installApp() {
   if (!installPrompt.value) return
   await installPrompt.value.prompt()
@@ -199,10 +228,26 @@ function toggleOwned(id: string) {
 watch(ownedIds, (value) => localStorage.setItem('mall-manual-owned', JSON.stringify(value)), { deep: true })
 watch(floorPlans, (value) => localStorage.setItem('mall-manual-plans', JSON.stringify(value)), { deep: true })
 watch(activePlanId, (value) => localStorage.setItem('mall-manual-active-plan', value))
-onMounted(() => window.addEventListener('beforeinstallprompt', (event) => {
-  event.preventDefault()
-  installPrompt.value = event as InstallPromptEvent
-}))
+onMounted(() => {
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault()
+    installPrompt.value = event as InstallPromptEvent
+  })
+  window.addEventListener('keydown', (event) => {
+    if (event.key === '/' && !['INPUT', 'SELECT', 'TEXTAREA'].includes((event.target as HTMLElement).tagName)) {
+      event.preventDefault()
+      searchInput.value?.focus()
+    }
+  })
+  const shared = new URLSearchParams(window.location.search).get('plan')
+  const importedPlan = shared ? decodePlan(shared) : null
+  if (importedPlan) {
+    floorPlans.value = [...floorPlans.value, importedPlan]
+    activePlanId.value = importedPlan.id
+    activeTab.value = 'planner'
+    window.history.replaceState({}, '', window.location.pathname)
+  }
+})
 </script>
 
 <template>
@@ -229,7 +274,7 @@ onMounted(() => window.addEventListener('beforeinstallprompt', (event) => {
         <p>{{ heroCopy }}</p>
         <label class="search">
           <span aria-hidden="true">⌕</span>
-          <input v-model="query" :placeholder="searchPlaceholder" />
+          <input ref="searchInput" v-model="query" :placeholder="searchPlaceholder" />
           <kbd>/</kbd>
         </label>
       </section>
@@ -306,6 +351,7 @@ onMounted(() => window.addEventListener('beforeinstallprompt', (event) => {
           <label class="plan-name"><span>Plan name</span><input :value="activePlan.name" @input="updatePlan({ name: ($event.target as HTMLInputElement).value })" /></label>
           <label><span>Floor</span><select :value="activePlan.floor" @change="updatePlan({ floor: ($event.target as HTMLSelectElement).value })"><option v-for="floor in floorOptions" :key="floor">{{ floor }}</option></select></label>
           <button class="plan-action" @click="createPlan">+ New plan</button>
+          <button class="plan-action share" @click="sharePlan">{{ shareStatus || 'Share plan' }}</button>
           <button class="plan-action danger" :disabled="floorPlans.length === 1" @click="deletePlan">Delete</button>
         </div>
 
@@ -369,6 +415,6 @@ onMounted(() => window.addEventListener('beforeinstallprompt', (event) => {
       </section>
     </main>
 
-    <footer class="site-footer">Data adapted from the <a href="https://kairosoft.fandom.com/wiki/Mega_Mall_Story_2" target="_blank">Kairosoft Wiki</a> under CC BY-SA. Fan-made and unaffiliated with Kairosoft.</footer>
+    <footer class="site-footer"><span>Data adapted from the <a href="https://kairosoft.fandom.com/wiki/Mega_Mall_Story_2" target="_blank">Kairosoft Wiki</a> under CC BY-SA. Fan-made and unaffiliated with Kairosoft.</span><span><a href="https://github.com/njt1982/Mega-Mall-2-Browser/issues" target="_blank">Report an issue</a> · <a href="https://github.com/njt1982/Mega-Mall-2-Browser" target="_blank">Source code</a></span></footer>
   </div>
 </template>

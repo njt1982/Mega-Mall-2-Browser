@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc -b && vite build",
+    "build": "npm run data:validate && vue-tsc -b && vite build",
     "data:update": "node scripts/scrape-wiki.mjs",
+    "data:validate": "node scripts/validate-data.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

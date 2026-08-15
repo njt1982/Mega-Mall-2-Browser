@@ -9,12 +9,15 @@ A fast, searchable companion for **Mega Mall Story 2**, starting with Structures
 - Create multiple named floor plans with floor-compatibility warnings.
 - Detect activated combos automatically and suggest combos that are one shop away.
 - Store plans locally without an account or backend.
+- Share compact floor-plan links that import directly into another browser.
+- Install the app for offline use on supported desktop and mobile browsers.
 
 ## Local development
 
 ```bash
 npm install
 npm run data:update
+npm run data:validate
 npm run dev
 ```
 
