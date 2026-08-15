@@ -43,6 +43,8 @@ const typeFilter = ref('All')
 const selectedStructure = ref<Structure | null>(structures[0] ?? null)
 const ownedIds = ref<string[]>(JSON.parse(localStorage.getItem('mall-manual-owned') ?? '[]'))
 const comboFilter = ref<'all' | 'ready' | 'close'>('all')
+const unlockFilter = ref<'all' | 'unlocked' | 'locked'>('all')
+const plannerUnlockedOnly = ref(false)
 const defaultPlan: FloorPlan = { id: crypto.randomUUID(), name: 'My first floor', floor: '1F', structureIds: [] }
 const floorPlans = ref<FloorPlan[]>(JSON.parse(localStorage.getItem('mall-manual-plans') ?? 'null') ?? [defaultPlan])
 const activePlanId = ref(localStorage.getItem('mall-manual-active-plan') ?? floorPlans.value[0].id)
@@ -68,6 +70,7 @@ const filteredStructures = computed(() => {
   const needle = query.value.trim().toLowerCase()
   return structures.filter((item) =>
     (typeFilter.value === 'All' || item.type === typeFilter.value) &&
+    (unlockFilter.value === 'all' || (unlockFilter.value === 'unlocked' ? ownedIds.value.includes(item.id) : !ownedIds.value.includes(item.id))) &&
     (!needle || `${item.name} ${item.type} ${item.floors.join(' ')}`.toLowerCase().includes(needle)),
   )
 })
@@ -91,7 +94,7 @@ const activatedCombos = computed(() => combos.filter((combo) => combo.buildings.
 const suggestedCombos = computed(() => combos.map((combo) => ({ combo, missing: combo.buildings.filter((building) => !plannedNames.value.has(normalise(building))) })).filter((item) => item.missing.length === 1))
 const planCandidates = computed(() => {
   const needle = query.value.trim().toLowerCase()
-  return structures.filter((item) => !activePlan.value.structureIds.includes(item.id) && (!needle || `${item.name} ${item.type}`.toLowerCase().includes(needle))).slice(0, 30)
+  return structures.filter((item) => !activePlan.value.structureIds.includes(item.id) && (!plannerUnlockedOnly.value || ownedIds.value.includes(item.id)) && (!needle || `${item.name} ${item.type}`.toLowerCase().includes(needle))).slice(0, 30)
 })
 const planTiles = computed(() => plannedStructures.value.reduce((total, item) => {
   const [width = 1, height = 1] = (item.size ?? '1x1').split('x').map(Number)
@@ -161,7 +164,7 @@ watch(activePlanId, (value) => localStorage.setItem('mall-manual-active-plan', v
         <button :class="{ active: activeTab === 'combos' }" @click="switchTab('combos')">Combos</button>
         <button :class="{ active: activeTab === 'planner' }" @click="switchTab('planner')">Floor Planner</button>
       </nav>
-      <button class="mall-count" @click="switchTab('combos'); comboFilter = 'ready'"><b>{{ ownedIds.length }}</b> in My Mall</button>
+      <button class="mall-count" @click="switchTab('combos'); comboFilter = 'ready'"><b>{{ ownedIds.length }}</b> unlocked</button>
     </header>
 
     <main>
@@ -179,8 +182,15 @@ watch(activePlanId, (value) => localStorage.setItem('mall-manual-active-plan', v
       <section v-if="activeTab === 'structures'" class="workspace">
         <div class="catalogue">
           <div class="toolbar">
-            <div class="filters" aria-label="Filter by type">
-              <button v-for="type in types" :key="type" :class="{ active: typeFilter === type }" @click="typeFilter = type">{{ type }}</button>
+            <div class="filter-stack">
+              <div class="filters" aria-label="Filter by type">
+                <button v-for="type in types" :key="type" :class="{ active: typeFilter === type }" @click="typeFilter = type">{{ type }}</button>
+              </div>
+              <div class="filters compact" aria-label="Filter by unlock state">
+                <button :class="{ active: unlockFilter === 'all' }" @click="unlockFilter = 'all'">All plans</button>
+                <button :class="{ active: unlockFilter === 'unlocked' }" @click="unlockFilter = 'unlocked'">Unlocked</button>
+                <button :class="{ active: unlockFilter === 'locked' }" @click="unlockFilter = 'locked'">Locked</button>
+              </div>
             </div>
             <span>{{ filteredStructures.length }} structures</span>
           </div>
@@ -198,7 +208,7 @@ watch(activePlanId, (value) => localStorage.setItem('mall-manual-active-plan', v
           <p class="eyebrow">{{ selectedStructure.type || 'Structure' }}</p>
           <h2>{{ selectedStructure.name }}</h2>
           <button class="owned-toggle" :class="{ active: ownedIds.includes(selectedStructure.id) }" @click="toggleOwned(selectedStructure.id)">
-            {{ ownedIds.includes(selectedStructure.id) ? '✓ In My Mall' : '+ Add to My Mall' }}
+            {{ ownedIds.includes(selectedStructure.id) ? '✓ Plan unlocked' : '+ Mark plan unlocked' }}
           </button>
           <div class="stat-grid">
             <div><span>Build cost</span><strong>{{ selectedStructure.cost || '—' }}</strong></div>
@@ -223,7 +233,7 @@ watch(activePlanId, (value) => localStorage.setItem('mall-manual-active-plan', v
             <button :class="{ active: comboFilter === 'ready' }" @click="comboFilter = 'ready'">Ready now</button>
             <button :class="{ active: comboFilter === 'close' }" @click="comboFilter = 'close'">One shop away</button>
           </div>
-          <span>{{ ownedIds.length }} structures saved on this device</span>
+          <span>{{ ownedIds.length }} structure plans unlocked on this device</span>
         </div>
         <div class="combo-grid">
         <article v-for="combo in filteredCombos" :key="combo.id" class="combo-card" :class="{ ready: comboProgress(combo).owned === 3 }">
@@ -266,9 +276,9 @@ watch(activePlanId, (value) => localStorage.setItem('mall-manual-active-plan', v
             </div>
 
             <div class="add-structures">
-              <h3>Add structures <span>{{ planCandidates.length }} shown</span></h3>
+              <h3>Add structures <label class="unlock-check"><input v-model="plannerUnlockedOnly" type="checkbox" /> Unlocked only</label><span>{{ planCandidates.length }} shown</span></h3>
               <div class="candidate-grid">
-                <button v-for="item in planCandidates" :key="item.id" @click="addToPlan(item.id)"><span>+</span><div><strong>{{ item.name }}</strong><small>{{ item.type }} · {{ item.size || '—' }}</small></div><em :class="{ good: planCompatible(item) }">{{ planCompatible(item) ? activePlan.floor + ' compatible' : 'Other floors preferred' }}</em></button>
+                <button v-for="item in planCandidates" :key="item.id" @click="addToPlan(item.id)"><span>+</span><div><strong>{{ item.name }}</strong><small>{{ ownedIds.includes(item.id) ? 'Unlocked' : 'Locked' }} · {{ item.type }} · {{ item.size || '—' }}</small></div><em :class="{ good: planCompatible(item) }">{{ planCompatible(item) ? activePlan.floor + ' compatible' : 'Other floors preferred' }}</em></button>
               </div>
             </div>
           </div>
