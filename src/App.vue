@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import structuresData from './data/structures.json'
 import combosData from './data/combos.json'
 
@@ -34,9 +34,25 @@ const activeTab = ref<'structures' | 'combos'>('structures')
 const query = ref('')
 const typeFilter = ref('All')
 const selectedStructure = ref<Structure | null>(structures[0] ?? null)
+const ownedIds = ref<string[]>(JSON.parse(localStorage.getItem('mall-manual-owned') ?? '[]'))
+const comboFilter = ref<'all' | 'ready' | 'close'>('all')
 
 const types = computed(() => ['All', ...new Set(structures.map((item) => item.type).filter(Boolean))])
-const normalise = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, '')
+const aliases: Record<string, string> = {
+  shoestore: 'shoestoreshop',
+  optometrist: 'optomestrist',
+  obsrvtndck: 'observationdock',
+  octopusfritterstall: 'octopusfritter',
+}
+const normalise = (value: string) => {
+  const key = value.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/s$/, '')
+  return aliases[key] ?? key
+}
+const ownedNames = computed(() => new Set(structures.filter((item) => ownedIds.value.includes(item.id)).map((item) => normalise(item.name))))
+const comboProgress = (combo: Combo) => {
+  const missing = combo.buildings.filter((building) => !ownedNames.value.has(normalise(building)))
+  return { owned: combo.buildings.length - missing.length, missing }
+}
 const filteredStructures = computed(() => {
   const needle = query.value.trim().toLowerCase()
   return structures.filter((item) =>
@@ -46,9 +62,11 @@ const filteredStructures = computed(() => {
 })
 const filteredCombos = computed(() => {
   const needle = query.value.trim().toLowerCase()
-  return combos.filter((combo) =>
-    !needle || `${combo.name} ${combo.buildings.join(' ')} ${combo.bonuses}`.toLowerCase().includes(needle),
-  )
+  return combos.filter((combo) => {
+    const progress = comboProgress(combo)
+    const matchesProgress = comboFilter.value === 'all' || (comboFilter.value === 'ready' && progress.owned === 3) || (comboFilter.value === 'close' && progress.owned === 2)
+    return matchesProgress && (!needle || `${combo.name} ${combo.buildings.join(' ')} ${combo.bonuses}`.toLowerCase().includes(needle))
+  })
 })
 const relatedCombos = computed(() => {
   if (!selectedStructure.value) return []
@@ -60,6 +78,12 @@ function switchTab(tab: 'structures' | 'combos') {
   activeTab.value = tab
   query.value = ''
 }
+
+function toggleOwned(id: string) {
+  ownedIds.value = ownedIds.value.includes(id) ? ownedIds.value.filter((item) => item !== id) : [...ownedIds.value, id]
+}
+
+watch(ownedIds, (value) => localStorage.setItem('mall-manual-owned', JSON.stringify(value)), { deep: true })
 </script>
 
 <template>
@@ -73,7 +97,7 @@ function switchTab(tab: 'structures' | 'combos') {
         <button :class="{ active: activeTab === 'structures' }" @click="switchTab('structures')">Structures</button>
         <button :class="{ active: activeTab === 'combos' }" @click="switchTab('combos')">Combos</button>
       </nav>
-      <span class="data-note">Community guide · v0.1</span>
+      <button class="mall-count" @click="switchTab('combos'); comboFilter = 'ready'"><b>{{ ownedIds.length }}</b> in My Mall</button>
     </header>
 
     <main>
@@ -109,6 +133,9 @@ function switchTab(tab: 'structures' | 'combos') {
         <aside v-if="selectedStructure" class="detail">
           <p class="eyebrow">{{ selectedStructure.type || 'Structure' }}</p>
           <h2>{{ selectedStructure.name }}</h2>
+          <button class="owned-toggle" :class="{ active: ownedIds.includes(selectedStructure.id) }" @click="toggleOwned(selectedStructure.id)">
+            {{ ownedIds.includes(selectedStructure.id) ? '✓ In My Mall' : '+ Add to My Mall' }}
+          </button>
           <div class="stat-grid">
             <div><span>Build cost</span><strong>{{ selectedStructure.cost || '—' }}</strong></div>
             <div><span>Size</span><strong>{{ selectedStructure.size || '—' }}</strong></div>
@@ -125,13 +152,23 @@ function switchTab(tab: 'structures' | 'combos') {
         </aside>
       </section>
 
-      <section v-else class="combo-grid">
-        <article v-for="combo in filteredCombos" :key="combo.id" class="combo-card">
+      <section v-else class="combo-area">
+        <div class="combo-toolbar">
+          <div class="filters">
+            <button :class="{ active: comboFilter === 'all' }" @click="comboFilter = 'all'">All combos</button>
+            <button :class="{ active: comboFilter === 'ready' }" @click="comboFilter = 'ready'">Ready now</button>
+            <button :class="{ active: comboFilter === 'close' }" @click="comboFilter = 'close'">One shop away</button>
+          </div>
+          <span>{{ ownedIds.length }} structures saved on this device</span>
+        </div>
+        <div class="combo-grid">
+        <article v-for="combo in filteredCombos" :key="combo.id" class="combo-card" :class="{ ready: comboProgress(combo).owned === 3 }">
           <header><span class="combo-number">{{ String(combos.indexOf(combo) + 1).padStart(2, '0') }}</span><div><p class="eyebrow">Store combo</p><h2>{{ combo.name }}</h2></div></header>
-          <div class="building-chain"><span v-for="(building, index) in combo.buildings" :key="building"><b>{{ building }}</b><i v-if="index < combo.buildings.length - 1">+</i></span></div>
-          <footer><strong>{{ combo.bonuses }}</strong><span>{{ combo.idealFloors.length ? combo.idealFloors.join(', ') : 'No shared ideal floor' }}</span></footer>
+          <div class="building-chain"><span v-for="(building, index) in combo.buildings" :key="building"><b :class="{ owned: ownedNames.has(normalise(building)) }"><em>{{ ownedNames.has(normalise(building)) ? '✓' : '○' }}</em>{{ building }}</b><i v-if="index < combo.buildings.length - 1">+</i></span></div>
+          <footer><strong>{{ combo.bonuses }}</strong><span v-if="comboProgress(combo).owned < 3">{{ comboProgress(combo).owned }}/3 owned</span><span v-else class="ready-label">Ready to build</span><span>{{ combo.idealFloors.length ? combo.idealFloors.join(', ') : 'No shared ideal floor' }}</span></footer>
         </article>
         <p v-if="!filteredCombos.length" class="empty">No combos match that search.</p>
+        </div>
       </section>
     </main>
 

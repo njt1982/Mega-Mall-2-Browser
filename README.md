@@ -17,3 +17,7 @@ npm run dev
 The app's factual dataset is adapted from the [Kairosoft Wiki](https://kairosoft.fandom.com/wiki/Mega_Mall_Story_2), whose community content is available under [CC BY-SA](https://www.fandom.com/licensing). Any corrections should ideally be made upstream and then re-imported.
 
 Mega Mall Story 2 is © Kairosoft. This unofficial fan project is not affiliated with or endorsed by Kairosoft. Game artwork is deliberately not included.
+
+## GitHub Pages
+
+The included workflow builds and publishes the app whenever `main` is pushed. After creating the repository, open **Settings → Pages** and choose **GitHub Actions** as the source.

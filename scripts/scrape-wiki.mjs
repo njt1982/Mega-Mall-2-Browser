@@ -10,7 +10,7 @@ const pages = {
 }
 const outputDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/data')
 const clean = (value = '') => value.replace(/\[[^\]]*]/g, '').replace(/\s+/g, ' ').trim()
-const withoutSize = (value = '') => clean(value).replace(/\s*\(\d+\s*sq\.\)\s*/gi, '').trim()
+const withoutSize = (value = '') => clean(value).replace(/\s*\(\s*\d+\s*sq\.\s*\)\s*/gi, '').trim()
 const nullable = (value) => value && value !== '∅' && value !== '-' ? value : null
 const number = (value) => { const match = clean(value).match(/\d+/); return match ? Number(match[0]) : null }
 const id = (value) => clean(value).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')

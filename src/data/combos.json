@@ -143,7 +143,7 @@
     "name": "Laid Back Floor",
     "buildings": [
       "Payphone",
-      "Vending Machine ( 1 sq.)",
+      "Vending Machine",
       "Rest Area"
     ],
     "bonuses": "Qual +10, Price +5",
@@ -255,7 +255,7 @@
     "buildings": [
       "Balloon Column",
       "Game Arcade",
-      "Coin Lockers ( 1 sq.)"
+      "Coin Lockers"
     ],
     "bonuses": "Rep +35, Price +15",
     "idealFloors": [
