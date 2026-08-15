@@ -2,6 +2,14 @@
 
 A fast, searchable companion for **Mega Mall Story 2**, starting with Structures and Store Combos.
 
+## Features
+
+- Browse and filter all structures and store combos.
+- Track unlocked structures on the current device.
+- Create multiple named floor plans with floor-compatibility warnings.
+- Detect activated combos automatically and suggest combos that are one shop away.
+- Store plans locally without an account or backend.
+
 ## Local development
 
 ```bash
