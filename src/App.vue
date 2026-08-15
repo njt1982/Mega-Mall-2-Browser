@@ -158,6 +158,17 @@ function switchTab(tab: 'structures' | 'combos' | 'planner' | 'staff') {
   query.value = ''
 }
 
+function openStructure(building: string) {
+  const structure = structureFor(building)
+  if (!structure) return
+  selectedStructure.value = structure
+  typeFilter.value = 'All'
+  unlockFilter.value = 'all'
+  query.value = structure.name
+  activeTab.value = 'structures'
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
 function updatePlan(patch: Partial<FloorPlan>) {
   floorPlans.value = floorPlans.value.map((plan) => plan.id === activePlan.value.id ? { ...plan, ...patch } : plan)
 }
@@ -298,7 +309,7 @@ onMounted(() => {
             <button v-for="item in filteredStructures" :key="item.id" class="structure-card" :class="{ selected: selectedStructure?.id === item.id }" @click="selectedStructure = item">
               <span class="card-icon">{{ item.name.charAt(0) }}</span>
               <span class="card-copy"><strong>{{ item.name }}</strong><small>{{ item.type || 'Structure' }} · {{ item.size || '—' }}</small></span>
-              <span class="price">{{ item.cost || '—' }}</span>
+              <span class="card-meta"><span class="price">{{ item.cost || '—' }}</span><small :class="{ unlocked: ownedIds.includes(item.id) }">{{ ownedIds.includes(item.id) ? 'Unlocked' : 'Locked' }}</small></span>
             </button>
           </div>
           <p v-if="!filteredStructures.length" class="empty">No structures match that search.</p>
@@ -338,7 +349,7 @@ onMounted(() => {
         <div class="combo-grid">
         <article v-for="combo in filteredCombos" :key="combo.id" class="combo-card" :class="{ ready: comboProgress(combo).owned === 3 }">
           <header><span class="combo-number">{{ String(combos.indexOf(combo) + 1).padStart(2, '0') }}</span><div><p class="eyebrow">Store combo</p><h2>{{ combo.name }}</h2></div></header>
-          <div class="building-chain"><span v-for="(building, index) in combo.buildings" :key="building"><b :class="{ owned: ownedNames.has(normalise(building)) }"><em>{{ ownedNames.has(normalise(building)) ? '✓' : '○' }}</em>{{ building }}</b><i v-if="index < combo.buildings.length - 1">+</i></span></div>
+          <div class="building-chain"><span v-for="(building, index) in combo.buildings" :key="building"><button :class="{ owned: ownedNames.has(normalise(building)) }" :title="`View ${building}`" @click="openStructure(building)"><em>{{ ownedNames.has(normalise(building)) ? '✓' : '○' }}</em>{{ building }}</button><i v-if="index < combo.buildings.length - 1">+</i></span></div>
           <footer><strong>{{ combo.bonuses }}</strong><span v-if="comboProgress(combo).owned < 3">{{ comboProgress(combo).owned }}/3 owned</span><span v-else class="ready-label">Ready to build</span><span>{{ combo.idealFloors.length ? combo.idealFloors.join(', ') : 'No shared ideal floor' }}</span></footer>
         </article>
         <p v-if="!filteredCombos.length" class="empty">No combos match that search.</p>
