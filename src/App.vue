@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import structuresData from './data/structures.json'
 import combosData from './data/combos.json'
+import staffData from './data/staff.json'
 
 type Structure = {
   id: string
@@ -35,9 +36,22 @@ type FloorPlan = {
   structureIds: string[]
 }
 
+type Staff = {
+  id: string
+  number: number
+  name: string
+  attention: number | null
+  service: number | null
+  skills: string[]
+  salary: string | null
+  contract: string | null
+  specialty: string | null
+}
+
 const structures = structuresData as Structure[]
 const combos = combosData as Combo[]
-const activeTab = ref<'structures' | 'combos' | 'planner'>('structures')
+const staff = staffData as Staff[]
+const activeTab = ref<'structures' | 'combos' | 'planner' | 'staff'>('structures')
 const query = ref('')
 const typeFilter = ref('All')
 const selectedStructure = ref<Structure | null>(structures[0] ?? null)
@@ -100,6 +114,28 @@ const planTiles = computed(() => plannedStructures.value.reduce((total, item) =>
   const [width = 1, height = 1] = (item.size ?? '1x1').split('x').map(Number)
   return total + (Number.isFinite(width * height) ? width * height : 1)
 }, 0))
+const plannedTypes = computed(() => new Set(plannedStructures.value.map((item) => item.type)))
+const staffTarget = (member: Staff) => {
+  const specialty = member.specialty ?? ''
+  if (/Food/i.test(specialty)) return 'Food'
+  if (/Home/i.test(specialty)) return 'Home'
+  if (/Facil/i.test(specialty)) return 'Facility'
+  if (/Beaut/i.test(specialty)) return 'Beauty'
+  if (/Elec/i.test(specialty)) return 'Electronic'
+  if (/Enter/i.test(specialty)) return 'Entertainment'
+  return null
+}
+const rankedStaff = computed(() => {
+  const needle = query.value.trim().toLowerCase()
+  return staff.map((member) => {
+    const target = staffTarget(member)
+    const match = target ? plannedStructures.value.filter((item) => item.type === target).length : 0
+    return { member, target, match, score: match * 1000 + (member.attention ?? 0) + (member.service ?? 0) }
+  }).filter(({ member }) => !needle || `${member.name} ${member.skills.join(' ')} ${member.specialty}`.toLowerCase().includes(needle)).sort((a, b) => b.score - a.score)
+})
+const heroTitle = computed(() => ({ structures: 'Every shop. The right floor.', combos: 'Three shops. One perfect combo.', planner: 'Plan a floor. Find every bonus.', staff: 'The right staff. Better stores.' })[activeTab.value])
+const heroCopy = computed(() => ({ structures: 'Search the complete structure catalogue and see which combinations each shop unlocks.', combos: 'Find profitable combinations and every building you need to activate them.', planner: 'Place structures, spot activated combos, and catch floor incompatibilities before you build.', staff: 'Compare every employee and rank specialists against your active floor plan.' })[activeTab.value])
+const searchPlaceholder = computed(() => ({ structures: 'Search shops, types or floors…', combos: 'Search combos or buildings…', planner: 'Find a structure to add…', staff: 'Search staff, skills or specialties…' })[activeTab.value])
 
 function structureFor(building: string) {
   return structures.find((item) => normalise(item.name) === normalise(building))
@@ -109,7 +145,7 @@ function planCompatible(item: Structure) {
   return item.floors.length === 0 || item.floors.includes(activePlan.value.floor)
 }
 
-function switchTab(tab: 'structures' | 'combos' | 'planner') {
+function switchTab(tab: 'structures' | 'combos' | 'planner' | 'staff') {
   activeTab.value = tab
   query.value = ''
 }
@@ -163,6 +199,7 @@ watch(activePlanId, (value) => localStorage.setItem('mall-manual-active-plan', v
         <button :class="{ active: activeTab === 'structures' }" @click="switchTab('structures')">Structures</button>
         <button :class="{ active: activeTab === 'combos' }" @click="switchTab('combos')">Combos</button>
         <button :class="{ active: activeTab === 'planner' }" @click="switchTab('planner')">Floor Planner</button>
+        <button :class="{ active: activeTab === 'staff' }" @click="switchTab('staff')">Staff</button>
       </nav>
       <button class="mall-count" @click="switchTab('combos'); comboFilter = 'ready'"><b>{{ ownedIds.length }}</b> unlocked</button>
     </header>
@@ -170,11 +207,11 @@ watch(activePlanId, (value) => localStorage.setItem('mall-manual-active-plan', v
     <main>
       <section class="hero">
         <p class="eyebrow">Build smarter</p>
-        <h1>{{ activeTab === 'structures' ? 'Every shop. The right floor.' : activeTab === 'combos' ? 'Three shops. One perfect combo.' : 'Plan a floor. Find every bonus.' }}</h1>
-        <p>{{ activeTab === 'structures' ? 'Search the complete structure catalogue and see which combinations each shop unlocks.' : activeTab === 'combos' ? 'Find profitable combinations and every building you need to activate them.' : 'Place structures, spot activated combos, and catch floor incompatibilities before you build.' }}</p>
+        <h1>{{ heroTitle }}</h1>
+        <p>{{ heroCopy }}</p>
         <label class="search">
           <span aria-hidden="true">⌕</span>
-          <input v-model="query" :placeholder="activeTab === 'structures' ? 'Search shops, types or floors…' : activeTab === 'combos' ? 'Search combos or buildings…' : 'Find a structure to add…'" />
+          <input v-model="query" :placeholder="searchPlaceholder" />
           <kbd>/</kbd>
         </label>
       </section>
@@ -245,7 +282,7 @@ watch(activePlanId, (value) => localStorage.setItem('mall-manual-active-plan', v
         </div>
       </section>
 
-      <section v-else class="planner">
+      <section v-else-if="activeTab === 'planner'" class="planner">
         <div class="plan-bar">
           <label><span>Saved plan</span><select v-model="activePlanId"><option v-for="plan in floorPlans" :key="plan.id" :value="plan.id">{{ plan.name }}</option></select></label>
           <label class="plan-name"><span>Plan name</span><input :value="activePlan.name" @input="updatePlan({ name: ($event.target as HTMLInputElement).value })" /></label>
@@ -293,6 +330,24 @@ watch(activePlanId, (value) => localStorage.setItem('mall-manual-active-plan', v
             <div v-if="!suggestedCombos.length" class="suggestion-empty">Add two structures from a combo and suggestions will appear here.</div>
           </aside>
         </div>
+      </section>
+
+      <section v-else class="staff-area">
+        <div class="staff-context">
+          <div><p class="eyebrow">Recommendation context</p><h2>{{ activePlan.name }}</h2><span>{{ activePlan.floor }} · {{ plannedStructures.length }} structures</span></div>
+          <div class="type-mix"><span v-for="type in plannedTypes" :key="type">{{ type }} <b>{{ plannedStructures.filter((item) => item.type === type).length }}</b></span><em v-if="!plannedTypes.size">Build a floor plan to get tailored recommendations.</em></div>
+          <button @click="switchTab('planner')">Edit floor plan →</button>
+        </div>
+        <div class="staff-grid">
+          <article v-for="({ member, target, match }, index) in rankedStaff" :key="member.id" :class="{ recommended: match > 0 && index < 5 }">
+            <header><span>{{ String(member.number).padStart(3, '0') }}</span><div><p class="eyebrow">{{ match ? 'Recommended' : 'Staff member' }}</p><h2>{{ member.name }}</h2></div></header>
+            <div class="staff-stats"><span>Attention <b>{{ member.attention ?? '—' }}</b></span><span>Service <b>{{ member.service ?? '—' }}</b></span><span>Salary <b>{{ member.salary ?? '—' }}</b></span><span>Contract <b>{{ member.contract ?? '—' }}</b></span></div>
+            <p class="specialty">{{ member.specialty || 'No specialty listed' }}</p>
+            <div class="skill-list"><span v-for="skill in member.skills" :key="skill">{{ skill }}</span></div>
+            <footer v-if="match"><b>{{ match }}</b> {{ target }} structure{{ match === 1 ? '' : 's' }} on {{ activePlan.floor }}</footer>
+          </article>
+        </div>
+        <p v-if="!rankedStaff.length" class="empty">No staff match that search.</p>
       </section>
     </main>
 

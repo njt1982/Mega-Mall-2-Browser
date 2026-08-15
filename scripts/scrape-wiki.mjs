@@ -7,12 +7,13 @@ const API = 'https://kairosoft.fandom.com/api.php'
 const pages = {
   structures: 'Structures (Mega Mall Story 2)',
   combos: 'Combos (Mega Mall Story 2)',
+  staff: 'Staff (Mega Mall Story 2)',
 }
 const outputDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/data')
 const clean = (value = '') => value.replace(/\[[^\]]*]/g, '').replace(/\s+/g, ' ').trim()
 const withoutSize = (value = '') => clean(value).replace(/\s*\(\s*\d+\s*sq\.\s*\)\s*/gi, '').trim()
-const nullable = (value) => value && value !== '∅' && value !== '-' ? value : null
-const number = (value) => { const match = clean(value).match(/\d+/); return match ? Number(match[0]) : null }
+const nullable = (value) => value && value !== '∅' && !/^-+$/.test(value) ? value : null
+const numberValue = (value) => { const match = clean(value).match(/\d+/); return match ? Number(match[0]) : null }
 const id = (value) => clean(value).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const floors = (value) => clean(value).split(/,|\bor\b/).map(clean).filter((floor) => floor && floor !== 'None' && floor !== '-')
 
@@ -37,7 +38,7 @@ function parseStructures($) {
     const [image, name, type, planPrice, cost, price, maintenance, stock, quality, size, reputation, floorText, ...tail] = cells
     void image
     const prose = tail.filter((value) => value && value !== 'Yes')
-    return { id: id(name), name, type, planPrice: number(planPrice), cost: nullable(cost), price: nullable(price), maintenance: nullable(maintenance), stock: number(stock), quality: nullable(quality), size: nullable(size), reputation: nullable(reputation), floors: floors(floorText), unlock: nullable(prose.at(-2)), notes: nullable(prose.at(-1)) }
+    return { id: id(name), name, type, planPrice: numberValue(planPrice), cost: nullable(cost), price: nullable(price), maintenance: nullable(maintenance), stock: numberValue(stock), quality: nullable(quality), size: nullable(size), reputation: nullable(reputation), floors: floors(floorText), unlock: nullable(prose.at(-2)), notes: nullable(prose.at(-1)) }
   }).filter((item) => item.name)
 }
 
@@ -52,12 +53,33 @@ function parseCombos($) {
   }).filter((item) => item.name && item.buildings.length === 3)
 }
 
+function parseStaff($) {
+  const table = $('table.wikitable').toArray().find((candidate) => $(candidate).text().includes('Staff Name') && $(candidate).text().includes('Specialty'))
+  if (!table) throw new Error('Staff table not found; the wiki layout may have changed.')
+  return rows($, table).filter((cells) => cells.length >= 9).map((cells) => {
+    const [number, name, attention, service, skillOne, skillTwo, skillThree, salary, contract, specialty] = cells
+    return {
+      id: id(name),
+      number: Number(number),
+      name,
+      attention: numberValue(attention),
+      service: numberValue(service),
+      skills: [skillOne, skillTwo, skillThree].map(nullable).filter(Boolean),
+      salary: nullable(salary),
+      contract: nullable(contract),
+      specialty: nullable(specialty),
+    }
+  }).filter((item) => item.name && Number.isFinite(item.number))
+}
+
 await mkdir(outputDirectory, { recursive: true })
-const [structuresPage, combosPage] = await Promise.all([getPage(pages.structures), getPage(pages.combos)])
+const [structuresPage, combosPage, staffPage] = await Promise.all([getPage(pages.structures), getPage(pages.combos), getPage(pages.staff)])
 const structures = parseStructures(structuresPage)
 const combos = parseCombos(combosPage)
+const staff = parseStaff(staffPage)
 await Promise.all([
   writeFile(path.join(outputDirectory, 'structures.json'), `${JSON.stringify(structures, null, 2)}\n`),
   writeFile(path.join(outputDirectory, 'combos.json'), `${JSON.stringify(combos, null, 2)}\n`),
+  writeFile(path.join(outputDirectory, 'staff.json'), `${JSON.stringify(staff, null, 2)}\n`),
 ])
-console.log(`Imported ${structures.length} structures and ${combos.length} combos.`)
+console.log(`Imported ${structures.length} structures, ${combos.length} combos, and ${staff.length} staff.`)
