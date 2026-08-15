@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import structuresData from './data/structures.json'
 import combosData from './data/combos.json'
 import staffData from './data/staff.json'
@@ -48,6 +48,11 @@ type Staff = {
   specialty: string | null
 }
 
+interface InstallPromptEvent extends Event {
+  prompt: () => Promise<void>
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>
+}
+
 const structures = structuresData as Structure[]
 const combos = combosData as Combo[]
 const staff = staffData as Staff[]
@@ -59,6 +64,7 @@ const ownedIds = ref<string[]>(JSON.parse(localStorage.getItem('mall-manual-owne
 const comboFilter = ref<'all' | 'ready' | 'close'>('all')
 const unlockFilter = ref<'all' | 'unlocked' | 'locked'>('all')
 const plannerUnlockedOnly = ref(false)
+const installPrompt = ref<InstallPromptEvent | null>(null)
 const defaultPlan: FloorPlan = { id: crypto.randomUUID(), name: 'My first floor', floor: '1F', structureIds: [] }
 const floorPlans = ref<FloorPlan[]>(JSON.parse(localStorage.getItem('mall-manual-plans') ?? 'null') ?? [defaultPlan])
 const activePlanId = ref(localStorage.getItem('mall-manual-active-plan') ?? floorPlans.value[0].id)
@@ -179,6 +185,13 @@ function deletePlan() {
   activePlanId.value = floorPlans.value[0].id
 }
 
+async function installApp() {
+  if (!installPrompt.value) return
+  await installPrompt.value.prompt()
+  await installPrompt.value.userChoice
+  installPrompt.value = null
+}
+
 function toggleOwned(id: string) {
   ownedIds.value = ownedIds.value.includes(id) ? ownedIds.value.filter((item) => item !== id) : [...ownedIds.value, id]
 }
@@ -186,6 +199,10 @@ function toggleOwned(id: string) {
 watch(ownedIds, (value) => localStorage.setItem('mall-manual-owned', JSON.stringify(value)), { deep: true })
 watch(floorPlans, (value) => localStorage.setItem('mall-manual-plans', JSON.stringify(value)), { deep: true })
 watch(activePlanId, (value) => localStorage.setItem('mall-manual-active-plan', value))
+onMounted(() => window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault()
+  installPrompt.value = event as InstallPromptEvent
+}))
 </script>
 
 <template>
@@ -202,6 +219,7 @@ watch(activePlanId, (value) => localStorage.setItem('mall-manual-active-plan', v
         <button :class="{ active: activeTab === 'staff' }" @click="switchTab('staff')">Staff</button>
       </nav>
       <button class="mall-count" @click="switchTab('combos'); comboFilter = 'ready'"><b>{{ ownedIds.length }}</b> unlocked</button>
+      <button v-if="installPrompt" class="install-button" @click="installApp">Install app</button>
     </header>
 
     <main>
