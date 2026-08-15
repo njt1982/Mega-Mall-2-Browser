@@ -1,0 +1,554 @@
+[
+  {
+    "id": "kids-floor",
+    "name": "Kids Floor",
+    "buildings": [
+      "Capsule Machines",
+      "Retro Candy Shop",
+      "Vending Machine"
+    ],
+    "bonuses": "Rep +10, Price +10",
+    "idealFloors": [
+      "1F",
+      "5F"
+    ]
+  },
+  {
+    "id": "shopping-floor",
+    "name": "Shopping Floor",
+    "buildings": [
+      "Butcher",
+      "Produce Counter",
+      "Seafood Counter"
+    ],
+    "bonuses": "Rep +15, Price +10",
+    "idealFloors": [
+      "B2F",
+      "B1F",
+      "1F"
+    ]
+  },
+  {
+    "id": "popular-floor",
+    "name": "Popular Floor",
+    "buildings": [
+      "Noodle Shop",
+      "Rest Area",
+      "Bookstore"
+    ],
+    "bonuses": "Rep +10, Price +20",
+    "idealFloors": []
+  },
+  {
+    "id": "essentials-floor",
+    "name": "Essentials Floor",
+    "buildings": [
+      "Florist",
+      "Retro Candy Shop",
+      "Bakery"
+    ],
+    "bonuses": "Rep +15, Price +10",
+    "idealFloors": [
+      "1F"
+    ]
+  },
+  {
+    "id": "adorable-floor",
+    "name": "Adorable Floor",
+    "buildings": [
+      "Florist",
+      "Cake Shop",
+      "Clothing Store"
+    ],
+    "bonuses": "Rep +20, Price +10",
+    "idealFloors": [
+      "2F"
+    ]
+  },
+  {
+    "id": "amazing-floor",
+    "name": "Amazing Floor",
+    "buildings": [
+      "Burger Bar",
+      "Noodle Shop",
+      "Restaurant"
+    ],
+    "bonuses": "Rep +30, Price +15",
+    "idealFloors": [
+      "B3F",
+      "B1F",
+      "1F",
+      "5F"
+    ]
+  },
+  {
+    "id": "snacks-floor",
+    "name": "Snacks Floor",
+    "buildings": [
+      "Bakery",
+      "Decorative Plants",
+      "Cafe"
+    ],
+    "bonuses": "Rep +15, Price +15",
+    "idealFloors": []
+  },
+  {
+    "id": "hype-floor",
+    "name": "Hype Floor",
+    "buildings": [
+      "Capsule Machines",
+      "Toy Shop",
+      "Game Store"
+    ],
+    "bonuses": "Rep +20, Price +20",
+    "idealFloors": [
+      "2F",
+      "5F"
+    ]
+  },
+  {
+    "id": "comfort-floor",
+    "name": "Comfort Floor",
+    "buildings": [
+      "24-7 Mart",
+      "Dollar Store",
+      "Drugstore"
+    ],
+    "bonuses": "Rep +30, Price +20",
+    "idealFloors": [
+      "10F"
+    ]
+  },
+  {
+    "id": "electronics-floor",
+    "name": "Electronics Floor",
+    "buildings": [
+      "PC Shop",
+      "Electronics Store",
+      "Smartphone Store"
+    ],
+    "bonuses": "Rep +30, Price +15",
+    "idealFloors": [
+      "6F",
+      "7F",
+      "8F",
+      "9F",
+      "10F",
+      "11F",
+      "12F"
+    ]
+  },
+  {
+    "id": "laid-back-floor",
+    "name": "Laid Back Floor",
+    "buildings": [
+      "Payphone",
+      "Vending Machine ( 1 sq.)",
+      "Rest Area"
+    ],
+    "bonuses": "Qual +10, Price +5",
+    "idealFloors": [
+      "1F"
+    ]
+  },
+  {
+    "id": "grocery-floor",
+    "name": "Grocery Floor",
+    "buildings": [
+      "Gourmet Deli",
+      "Cake Shop",
+      "Produce Counter"
+    ],
+    "bonuses": "Rep +30, Price +10",
+    "idealFloors": [
+      "B2F",
+      "B1F",
+      "1F"
+    ]
+  },
+  {
+    "id": "classy-floor",
+    "name": "Classy Floor",
+    "buildings": [
+      "Shoe Store",
+      "Clock Kiosk",
+      "Optometrists"
+    ],
+    "bonuses": "Rep +35, Price +10",
+    "idealFloors": [
+      "B8F"
+    ]
+  },
+  {
+    "id": "lifestyle-floor",
+    "name": "Lifestyle Floor",
+    "buildings": [
+      "Produce Counter",
+      "Service Counter",
+      "Payphone"
+    ],
+    "bonuses": "Rep +10, Price +12",
+    "idealFloors": []
+  },
+  {
+    "id": "lucky-floor",
+    "name": "Lucky Floor",
+    "buildings": [
+      "Prize Draw Ticket",
+      "Fortune Teller",
+      "Raffle Shop"
+    ],
+    "bonuses": "Rep +20, Price +12",
+    "idealFloors": [
+      "10F"
+    ]
+  },
+  {
+    "id": "relaxation-floor",
+    "name": "Relaxation Floor",
+    "buildings": [
+      "Rest Area",
+      "Aromatherapy Outlet",
+      "Vending Machine"
+    ],
+    "bonuses": "Qual +30, Price +10",
+    "idealFloors": []
+  },
+  {
+    "id": "music-floor",
+    "name": "Music Floor",
+    "buildings": [
+      "Music Store",
+      "Stereo Shop",
+      "Music Shop"
+    ],
+    "bonuses": "Rep +20, Price +15",
+    "idealFloors": []
+  },
+  {
+    "id": "study-floor",
+    "name": "Study Floor",
+    "buildings": [
+      "Bookstore",
+      "Service Counter",
+      "ATM"
+    ],
+    "bonuses": "Rep +05, Price +20",
+    "idealFloors": []
+  },
+  {
+    "id": "amusement-floor",
+    "name": "Amusement Floor",
+    "buildings": [
+      "Indoor Court",
+      "Karaoke",
+      "Tapas Bar"
+    ],
+    "bonuses": "Rep +20, Price +15",
+    "idealFloors": [
+      "5F"
+    ]
+  },
+  {
+    "id": "entertainment-floor",
+    "name": "Entertainment Floor",
+    "buildings": [
+      "Balloon Column",
+      "Game Arcade",
+      "Coin Lockers ( 1 sq.)"
+    ],
+    "bonuses": "Rep +35, Price +15",
+    "idealFloors": [
+      "2F",
+      "3F"
+    ]
+  },
+  {
+    "id": "theater-floor",
+    "name": "Theater Floor",
+    "buildings": [
+      "Stereo Shop",
+      "Popcorn Machine",
+      "Movie Theater"
+    ],
+    "bonuses": "Rep +35, Price +10",
+    "idealFloors": [
+      "2F",
+      "3F",
+      "4F",
+      "5F"
+    ]
+  },
+  {
+    "id": "fashion-floor",
+    "name": "Fashion Floor",
+    "buildings": [
+      "Shoe Store",
+      "Clothing Store",
+      "Luxury Boutique"
+    ],
+    "bonuses": "Rep +40, Price +15",
+    "idealFloors": [
+      "2F",
+      "5F"
+    ]
+  },
+  {
+    "id": "fun-games-floor",
+    "name": "Fun & Games Floor",
+    "buildings": [
+      "Game Arcade",
+      "Go Kart Course",
+      "Indoor Ski Slope"
+    ],
+    "bonuses": "Rep +35, Price +15",
+    "idealFloors": []
+  },
+  {
+    "id": "refined-floor",
+    "name": "Refined Floor",
+    "buildings": [
+      "Sushi Restaurant",
+      "Camera Store",
+      "Sauna"
+    ],
+    "bonuses": "Rep +40, Price +15",
+    "idealFloors": [
+      "B7F"
+    ]
+  },
+  {
+    "id": "jewelry-floor",
+    "name": "Jewelry Floor",
+    "buildings": [
+      "Gift Shop",
+      "Furniture Shop",
+      "Jewelry Shop"
+    ],
+    "bonuses": "Rep +35, Price +15",
+    "idealFloors": [
+      "B8F",
+      "1F",
+      "2F"
+    ]
+  },
+  {
+    "id": "model-floor",
+    "name": "Model Floor",
+    "buildings": [
+      "Hair Salon",
+      "Nail Salon",
+      "Cosmetics Counter"
+    ],
+    "bonuses": "Rep +35, Price +15",
+    "idealFloors": []
+  },
+  {
+    "id": "celebrity-floor",
+    "name": "Celebrity Floor",
+    "buildings": [
+      "Jewelry Shop",
+      "Luxury Boutique",
+      "Chandelier"
+    ],
+    "bonuses": "Rep +35, Price +30",
+    "idealFloors": [
+      "10F"
+    ]
+  },
+  {
+    "id": "luxury-floor",
+    "name": "Luxury Floor",
+    "buildings": [
+      "Gourmet Restaurant",
+      "Mall Hotel",
+      "Planetarium"
+    ],
+    "bonuses": "Qual +5, Price +30",
+    "idealFloors": []
+  },
+  {
+    "id": "scenery-floor",
+    "name": "Scenery Floor",
+    "buildings": [
+      "Bar",
+      "Restaurant",
+      "Obsrvtn Dck"
+    ],
+    "bonuses": "Rep +30, Price +30",
+    "idealFloors": []
+  },
+  {
+    "id": "drinks-floor",
+    "name": "Drinks Floor",
+    "buildings": [
+      "Vending Machine",
+      "Cafe",
+      "Bar"
+    ],
+    "bonuses": "Rep +30, Price +20",
+    "idealFloors": []
+  },
+  {
+    "id": "food-floor",
+    "name": "Food Floor",
+    "buildings": [
+      "Retro Candy Shop",
+      "Octopus Fritter Stall",
+      "Produce Counter"
+    ],
+    "bonuses": "Rep +30, Price +20",
+    "idealFloors": []
+  },
+  {
+    "id": "academic-floor",
+    "name": "Academic Floor",
+    "buildings": [
+      "Community Classes",
+      "Fossil Exhibit",
+      "Aquarium"
+    ],
+    "bonuses": "Qual +40, Price +20",
+    "idealFloors": [
+      "8F",
+      "9F",
+      "10F"
+    ]
+  },
+  {
+    "id": "dating-floor",
+    "name": "Dating Floor",
+    "buildings": [
+      "Rest Area",
+      "Outdoor Pool",
+      "Monument"
+    ],
+    "bonuses": "Rep +30, Price +30",
+    "idealFloors": []
+  },
+  {
+    "id": "scenic-floor",
+    "name": "Scenic Floor",
+    "buildings": [
+      "Obsrvtn Dck",
+      "Indoor Waterfall",
+      "Art"
+    ],
+    "bonuses": "Rep +30, Price +35",
+    "idealFloors": [
+      "8F",
+      "12F"
+    ]
+  },
+  {
+    "id": "festival-floor",
+    "name": "Festival Floor",
+    "buildings": [
+      "Octopus Fritter Stall",
+      "Cotton Candy Machine",
+      "Goldfish Scooper"
+    ],
+    "bonuses": "Rep +30, Price +35",
+    "idealFloors": []
+  },
+  {
+    "id": "shopping-floor",
+    "name": "Shopping Floor",
+    "buildings": [
+      "Clothing Store",
+      "Show Window",
+      "Hat Shop"
+    ],
+    "bonuses": "Rep +30, Price +35",
+    "idealFloors": [
+      "2F",
+      "3F",
+      "4F",
+      "5F"
+    ]
+  },
+  {
+    "id": "animal-floor",
+    "name": "Animal Floor",
+    "buildings": [
+      "Pet Shop",
+      "Goldfish Scooper",
+      "Mall Farm"
+    ],
+    "bonuses": "Rep +30, Price +35",
+    "idealFloors": []
+  },
+  {
+    "id": "party-floor",
+    "name": "Party Floor",
+    "buildings": [
+      "Concert Hall",
+      "Disco Ball",
+      "Karaoke"
+    ],
+    "bonuses": "Rep +30, Price +35",
+    "idealFloors": []
+  },
+  {
+    "id": "sports-floor",
+    "name": "Sports Floor",
+    "buildings": [
+      "Sporting Goods Store",
+      "Baseball Emporium",
+      "Indoor Court"
+    ],
+    "bonuses": "Rep +30, Price +35",
+    "idealFloors": []
+  },
+  {
+    "id": "medical-floor",
+    "name": "Medical Floor",
+    "buildings": [
+      "Rest Area",
+      "Clinic",
+      "Drugstore"
+    ],
+    "bonuses": "Qual +50, Price +35",
+    "idealFloors": []
+  },
+  {
+    "id": "crafts-trades-floor",
+    "name": "Crafts & Trades Floor",
+    "buildings": [
+      "Seven Eel-even",
+      "Sushi Restaurant",
+      "Japanese Food"
+    ],
+    "bonuses": "Rep +30, Price +40",
+    "idealFloors": [
+      "1F",
+      "5F"
+    ]
+  },
+  {
+    "id": "buffet-floor",
+    "name": "Buffet Floor",
+    "buildings": [
+      "Burger Bar",
+      "Kebab House",
+      "Steak House"
+    ],
+    "bonuses": "Rep +40, Price +40",
+    "idealFloors": [
+      "B6F",
+      "10F",
+      "12F"
+    ]
+  },
+  {
+    "id": "cutesy-floor",
+    "name": "Cutesy Floor",
+    "buildings": [
+      "Cutie Corner",
+      "Aromatherapy Outlet",
+      "Block Shop"
+    ],
+    "bonuses": "Qual +40, Price +40",
+    "idealFloors": []
+  }
+]
