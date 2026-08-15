@@ -1,10 +1,11 @@
 # Mega Mall 2 Browser
 
-A fast, searchable companion for **Mega Mall Story 2**, starting with Structures and Store Combos.
+A fast, searchable planning companion for **Mega Mall Story 2**.
 
 ## Features
 
 - Browse and filter all structures and store combos.
+- Search all staff and rank specialists against the active floor plan.
 - Track unlocked structures on the current device.
 - Create multiple named floor plans with floor-compatibility warnings.
 - Detect activated combos automatically and suggest combos that are one shop away.
@@ -21,7 +22,7 @@ npm run data:validate
 npm run dev
 ```
 
-`npm run data:update` fetches the current Structures and Combos tables from the Kairosoft Wiki and normalises them into static JSON. The generated files are committed so the deployed site has no runtime dependency on Fandom.
+`npm run data:update` fetches the current Structures, Combos, and Staff tables from the Kairosoft Wiki and normalises them into static JSON. The generated files are committed so the deployed site has no runtime dependency on Fandom. Every production build runs `data:validate` before compiling.
 
 ## Data and attribution
 
